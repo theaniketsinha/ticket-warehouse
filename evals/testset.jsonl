@@ -1,0 +1,43 @@
+{"raw": "HVAC", "expected": "HVAC", "kind": "direct"}
+{"raw": "PLUMBING", "expected": "Plumbing", "kind": "direct"}
+{"raw": "pest control", "expected": "Pest Control", "kind": "direct"}
+{"raw": "Fire Safety", "expected": "Fire Safety", "kind": "direct"}
+{"raw": "SECURITY", "expected": "Security", "kind": "direct"}
+{"raw": "elevator", "expected": "Elevator", "kind": "direct"}
+{"raw": "Housekeeping", "expected": "Housekeeping", "kind": "direct"}
+{"raw": "Electrical", "expected": "Electrical", "kind": "direct"}
+{"raw": "network", "expected": "IT/Network", "kind": "direct"}
+{"raw": "A/C", "expected": "HVAC", "kind": "synonym"}
+{"raw": "air conditioning", "expected": "HVAC", "kind": "synonym"}
+{"raw": "Heating/Cooling", "expected": "HVAC", "kind": "synonym"}
+{"raw": "Climate Control", "expected": "HVAC", "kind": "synonym"}
+{"raw": "Exterminator", "expected": "Pest Control", "kind": "synonym"}
+{"raw": "Sprinkler", "expected": "Fire Safety", "kind": "synonym"}
+{"raw": "Fire Alarm", "expected": "Fire Safety", "kind": "synonym"}
+{"raw": "Lift", "expected": "Elevator", "kind": "synonym"}
+{"raw": "Vertical Transport", "expected": "Elevator", "kind": "synonym"}
+{"raw": "Janitorial", "expected": "Housekeeping", "kind": "synonym"}
+{"raw": "CLEANING", "expected": "Housekeeping", "kind": "synonym"}
+{"raw": "Water/Plumbing", "expected": "Plumbing", "kind": "synonym"}
+{"raw": "Badge/Access", "expected": "Security", "kind": "synonym"}
+{"raw": "Access Control", "expected": "Security", "kind": "synonym"}
+{"raw": "WiFi", "expected": "IT/Network", "kind": "synonym"}
+{"raw": "Connectivity", "expected": "IT/Network", "kind": "synonym"}
+{"raw": "Power", "expected": "Electrical", "kind": "synonym"}
+{"raw": "Elec", "expected": "Electrical", "kind": "synonym"}
+{"raw": "pipe burst", "expected": "Plumbing", "kind": "description"}
+{"raw": "cold", "expected": "HVAC", "kind": "description"}
+{"raw": "smoke detector beeping Tower A", "expected": "Fire Safety", "kind": "description"}
+{"raw": "trash overflowing in kitchen area Annex West", "expected": "Housekeeping", "kind": "description"}
+{"raw": "need more outlets in conf room 387", "expected": "Electrical", "kind": "description"}
+{"raw": "bugs in office Remote Site Beta", "expected": "Pest Control", "kind": "description"}
+{"raw": "elevator out of order again Parking Garage", "expected": "Elevator", "kind": "description"}
+{"raw": "window cracked HQ Floor 2 6 floor", "expected": "General Maintenance", "kind": "description"}
+{"raw": "Restrooms on 7 floor haven't been serviced today.", "expected": "Housekeeping", "kind": "description"}
+{"raw": "Hot water not working in Tower B. Multiple sinks affected.", "expected": "Plumbing", "kind": "description"}
+{"raw": "test", "expected": "Other", "kind": "junk"}
+{"raw": "asdf", "expected": "Other", "kind": "junk"}
+{"raw": "DELETE ME", "expected": "Other", "kind": "junk"}
+{"raw": "Misc", "expected": "Other", "kind": "ambiguous"}
+{"raw": "General", "expected": "General Maintenance", "kind": "ambiguous"}
+{"raw": "unknown", "expected": "Other", "kind": "ambiguous"}

@@ -1,0 +1,148 @@
+{
+  "table": "silver.tickets",
+  "primary_key": "ticket_id",
+  "notes": "Every bronze column lands as VARCHAR. Sentinel strings are treated as missing rather than as values. created_at and resolved_at carry ten distinct formats including 10-digit epoch seconds; slash and dash numeric dates are US MM/DD/YYYY (the first component never exceeds 12, the second exceeds 12 in 2182 rows). sla_hours 999 and 0 are unknown-markers, not durations. cost negative values (-1, -999) are error markers.",
+  "columns": [
+    {
+      "source_column": "ticket_id",
+      "silver_column": "ticket_id",
+      "type": "VARCHAR",
+      "nullable": false,
+      "confidence": "high",
+      "rationale": "Business key matching TKT-<digits>; 22 rows carry N/A, NULL or blank and cannot be keyed.",
+      "sentinels": ["N/A", "NULL", ""],
+      "date_formats": []
+    },
+    {
+      "source_column": "created_at",
+      "silver_column": "created_at",
+      "type": "TIMESTAMP",
+      "nullable": false,
+      "confidence": "high",
+      "rationale": "Ticket open time; ten formats present plus free-text placeholders that carry no time information.",
+      "sentinels": ["asap", "TBD", "not a date", "00/00/0000", "???", ""],
+      "date_formats": [
+        "%Y-%m-%d %H:%M:%S",
+        "%Y-%m-%dT%H:%M:%S",
+        "%Y-%m-%d",
+        "%d-%b-%Y %H:%M",
+        "%d-%b-%Y",
+        "%m/%d/%Y %I:%M %p",
+        "%m/%d/%Y %H:%M:%S",
+        "%m/%d/%Y",
+        "%m-%d-%Y %H:%M:%S",
+        "%m-%d-%Y"
+      ]
+    },
+    {
+      "source_column": "resolved_at",
+      "silver_column": "resolved_at",
+      "type": "TIMESTAMP",
+      "nullable": true,
+      "confidence": "high",
+      "rationale": "Null for open tickets by design; same format spread as created_at.",
+      "sentinels": ["???", "never", "TBD", ""],
+      "date_formats": []
+    },
+    {
+      "source_column": "category",
+      "silver_column": "category",
+      "type": "VARCHAR",
+      "nullable": false,
+      "confidence": "medium",
+      "rationale": "114 distinct raw values collapse to a canonical taxonomy; 45 rows hold description text spilled into this column and are classified by content.",
+      "sentinels": ["???", "NULL", "DELETE ME", "test", "asdf", "unknown", ""],
+      "date_formats": []
+    },
+    {
+      "source_column": "priority",
+      "silver_column": "priority",
+      "type": "VARCHAR",
+      "nullable": true,
+      "confidence": "high",
+      "rationale": "21 raw variants map onto four ordered levels; 1080 rows have no usable priority.",
+      "sentinels": ["???", "null", ""],
+      "date_formats": []
+    },
+    {
+      "source_column": "status",
+      "silver_column": "status",
+      "type": "VARCHAR",
+      "nullable": false,
+      "confidence": "high",
+      "rationale": "Six canonical lifecycle states; 20 rows carry NULL, unknown or ??? and cannot be placed in the lifecycle.",
+      "sentinels": ["NULL", "unknown", "???", ""],
+      "date_formats": []
+    },
+    {
+      "source_column": "building",
+      "silver_column": "building",
+      "type": "VARCHAR",
+      "nullable": true,
+      "confidence": "high",
+      "rationale": "18 real sites plus a 'test building' marker that identifies non-production rows.",
+      "sentinels": ["???", "unknown", "test building", ""],
+      "date_formats": []
+    },
+    {
+      "source_column": "description",
+      "silver_column": "description",
+      "type": "VARCHAR",
+      "nullable": true,
+      "confidence": "high",
+      "rationale": "Free text; 117 rows blank and a further handful hold single-token placeholders.",
+      "sentinels": ["NULL", ".", "test", "asdf", ""],
+      "date_formats": []
+    },
+    {
+      "source_column": "submitted_by",
+      "silver_column": "submitted_by",
+      "type": "VARCHAR",
+      "nullable": true,
+      "confidence": "medium",
+      "rationale": "36 raw spellings resolve to 16 people plus three non-human accounts; resolution is by surname so a new same-surname employee would need review.",
+      "sentinels": [""],
+      "date_formats": []
+    },
+    {
+      "source_column": "assigned_to",
+      "silver_column": "assigned_to",
+      "type": "VARCHAR",
+      "nullable": true,
+      "confidence": "high",
+      "rationale": "Seven clean crew and vendor names; 3122 rows unassigned, which is a real backlog state.",
+      "sentinels": [""],
+      "date_formats": []
+    },
+    {
+      "source_column": "resolution_notes",
+      "silver_column": "resolution_notes",
+      "type": "VARCHAR",
+      "nullable": true,
+      "confidence": "high",
+      "rationale": "Free text, null while the ticket is open.",
+      "sentinels": [""],
+      "date_formats": []
+    },
+    {
+      "source_column": "cost",
+      "silver_column": "cost_usd",
+      "type": "DECIMAL(12,2)",
+      "nullable": true,
+      "confidence": "high",
+      "rationale": "993 rows carry a $ prefix; N/A, TBD, error and negative markers (-1, -999) are not amounts and must not be summed.",
+      "sentinels": ["N/A", "TBD", "error", "NULL", "-1", "-999", ""],
+      "date_formats": []
+    },
+    {
+      "source_column": "sla_hours",
+      "silver_column": "sla_hours",
+      "type": "INTEGER",
+      "nullable": true,
+      "confidence": "medium",
+      "rationale": "Real values form the ladder 4/8/24/48/72; 999 (557 rows) and 0 (484 rows) sit outside it and read as unknown-markers rather than durations.",
+      "sentinels": ["N/A", "NULL", "999", "0", "-1", ""],
+      "date_formats": []
+    }
+  ]
+}

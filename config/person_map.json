@@ -1,0 +1,184 @@
+{
+  "people": [
+    {
+      "raw": "Chris Taylor",
+      "canonical": "Chris Taylor",
+      "is_system_account": false
+    },
+    {
+      "raw": "Emily Brown",
+      "canonical": "Emily Brown",
+      "is_system_account": false
+    },
+    {
+      "raw": "M. Johnson",
+      "canonical": "Michael Johnson",
+      "is_system_account": false
+    },
+    {
+      "raw": "jane doe",
+      "canonical": "Jane Doe",
+      "is_system_account": false
+    },
+    {
+      "raw": "robert martinez",
+      "canonical": "Robert Martinez",
+      "is_system_account": false
+    },
+    {
+      "raw": "Jordan Rivera",
+      "canonical": "Jordan Rivera",
+      "is_system_account": false
+    },
+    {
+      "raw": "S. Williams",
+      "canonical": "Sarah Williams",
+      "is_system_account": false
+    },
+    {
+      "raw": "Sarah Williams",
+      "canonical": "Sarah Williams",
+      "is_system_account": false
+    },
+    {
+      "raw": "Sam Jackson",
+      "canonical": "Sam Jackson",
+      "is_system_account": false
+    },
+    {
+      "raw": "J. Smith",
+      "canonical": "John Smith",
+      "is_system_account": false
+    },
+    {
+      "raw": "Jane Doe",
+      "canonical": "Jane Doe",
+      "is_system_account": false
+    },
+    {
+      "raw": "J. Doe",
+      "canonical": "Jane Doe",
+      "is_system_account": false
+    },
+    {
+      "raw": "Pat Anderson",
+      "canonical": "Pat Anderson",
+      "is_system_account": false
+    },
+    {
+      "raw": "R. Martinez",
+      "canonical": "Robert Martinez",
+      "is_system_account": false
+    },
+    {
+      "raw": "michael johnson",
+      "canonical": "Michael Johnson",
+      "is_system_account": false
+    },
+    {
+      "raw": "John Smith",
+      "canonical": "John Smith",
+      "is_system_account": false
+    },
+    {
+      "raw": "E. Brown",
+      "canonical": "Emily Brown",
+      "is_system_account": false
+    },
+    {
+      "raw": "john smith",
+      "canonical": "John Smith",
+      "is_system_account": false
+    },
+    {
+      "raw": "Lisa Chen",
+      "canonical": "Lisa Chen",
+      "is_system_account": false
+    },
+    {
+      "raw": "David Kim",
+      "canonical": "David Kim",
+      "is_system_account": false
+    },
+    {
+      "raw": "C. Taylor",
+      "canonical": "Chris Taylor",
+      "is_system_account": false
+    },
+    {
+      "raw": "L. Chen",
+      "canonical": "Lisa Chen",
+      "is_system_account": false
+    },
+    {
+      "raw": "Alex Garcia",
+      "canonical": "Alex Garcia",
+      "is_system_account": false
+    },
+    {
+      "raw": "A. Garcia",
+      "canonical": "Alex Garcia",
+      "is_system_account": false
+    },
+    {
+      "raw": "T. Wilson",
+      "canonical": "Tom Wilson",
+      "is_system_account": false
+    },
+    {
+      "raw": "Mike Johnson",
+      "canonical": "Michael Johnson",
+      "is_system_account": false
+    },
+    {
+      "raw": "Karen Lee",
+      "canonical": "Karen Lee",
+      "is_system_account": false
+    },
+    {
+      "raw": "D. Kim",
+      "canonical": "David Kim",
+      "is_system_account": false
+    },
+    {
+      "raw": "Tom Wilson",
+      "canonical": "Tom Wilson",
+      "is_system_account": false
+    },
+    {
+      "raw": "Bob Martinez",
+      "canonical": "Robert Martinez",
+      "is_system_account": false
+    },
+    {
+      "raw": "Nancy White",
+      "canonical": "Nancy White",
+      "is_system_account": false
+    },
+    {
+      "raw": "K. Lee",
+      "canonical": "Karen Lee",
+      "is_system_account": false
+    },
+    {
+      "raw": "david kim",
+      "canonical": "David Kim",
+      "is_system_account": false
+    },
+    {
+      "raw": "test",
+      "canonical": "test",
+      "is_system_account": true
+    },
+    {
+      "raw": "admin",
+      "canonical": "admin",
+      "is_system_account": true
+    },
+    {
+      "raw": "system",
+      "canonical": "system",
+      "is_system_account": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+services:
+  pipeline:
+    build: .
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      WAREHOUSE_PATH: /app/warehouse/tickets.duckdb
+    volumes:
+      - ./warehouse:/app/warehouse
+      - ./config:/app/config

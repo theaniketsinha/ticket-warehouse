@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+warehouse/
+.agent_cache/
+.env
+.DS_Store
+.pytest_cache/
+Problem_Statement/
+/raw_tickets*.csv

@@ -1,0 +1,28 @@
+{
+  "models": [
+    {
+      "name": "fct_ticket_resolution",
+      "grain": "one row per ticket",
+      "consumer": "shared foundation for both aggregates",
+      "business_question": "For any single ticket, how long did it take, did it meet its SLA, and what did it cost?",
+      "justification": "Every question the three consumers ask reduces to counting tickets, timing them, or summing their cost. Materialising the derived measures once at ticket grain keeps the SLA definition in a single place, so the ops manager's compliance rate and finance's cost per ticket cannot drift apart. It also keeps the aggregates cheap: they scan a narrow table instead of re-deriving durations over the full silver row.",
+      "sql": "CREATE OR REPLACE TABLE gold.fct_ticket_resolution AS SELECT ticket_id, created_at, resolved_at, CAST(date_trunc('month', created_at) AS DATE) AS created_month, category, priority, status, building, assigned_to, submitted_by, is_resolved, resolution_hours, sla_hours, cost_usd, CASE WHEN resolution_hours IS NOT NULL AND sla_hours IS NOT NULL THEN resolution_hours <= sla_hours END AS sla_met, CASE WHEN resolution_hours IS NOT NULL AND sla_hours IS NOT NULL THEN resolution_hours > sla_hours END AS sla_breached, CASE WHEN NOT is_resolved THEN round(date_diff('minute', created_at, now()::TIMESTAMP) / 60.0, 2) END AS open_age_hours, _run_id, _silver_loaded_at FROM silver.tickets"
+    },
+    {
+      "name": "agg_sla_performance",
+      "grain": "month x category x priority",
+      "consumer": "facilities ops manager",
+      "business_question": "Which service lines are missing their SLA, and is it getting worse month over month?",
+      "justification": "This is the weekly operational review slice. Median and p90 are used rather than mean because resolution times are heavily right-skewed by a long tail of stale tickets, and a mean would hide a good typical experience behind a handful of outliers. Compliance is computed only over tickets where both a resolution time and an SLA target exist, and sla_measurable is exposed alongside it so a rate built on thin coverage is visible rather than silently trusted.",
+      "sql": "CREATE OR REPLACE TABLE gold.agg_sla_performance AS SELECT created_month, category, coalesce(priority, 'Unspecified') AS priority, count(*) AS tickets, count(*) FILTER (WHERE is_resolved) AS resolved_tickets, count(*) FILTER (WHERE NOT is_resolved) AS open_tickets, round(median(resolution_hours), 2) AS median_resolution_hours, round(quantile_cont(resolution_hours, 0.9), 2) AS p90_resolution_hours, count(*) FILTER (WHERE sla_met IS NOT NULL) AS sla_measurable, count(*) FILTER (WHERE sla_met) AS sla_met_tickets, count(*) FILTER (WHERE sla_breached) AS sla_breached_tickets, round(100.0 * count(*) FILTER (WHERE sla_met) / nullif(count(*) FILTER (WHERE sla_met IS NOT NULL), 0), 2) AS sla_compliance_pct, round(sum(cost_usd), 2) AS total_cost_usd FROM gold.fct_ticket_resolution WHERE created_month IS NOT NULL GROUP BY 1, 2, 3"
+    },
+    {
+      "name": "agg_vendor_scorecard",
+      "grain": "one row per assignee (in-house crew or external vendor)",
+      "consumer": "finance analyst and facilities ops manager",
+      "business_question": "Which vendors and crews are worth what we pay them, on speed and on cost per ticket?",
+      "justification": "Vendor renewal conversations need speed and spend side by side, which no single silver column gives. Cost per ticket is divided by the tickets that actually carry a cost rather than by all tickets assigned, because 37% of rows have no cost recorded and dividing by the full count would understate every vendor's true unit cost. The critical share column is included so a vendor handling harder work is not penalised for a slower median.",
+      "sql": "CREATE OR REPLACE TABLE gold.agg_vendor_scorecard AS SELECT coalesce(assigned_to, 'Unassigned') AS assignee, count(*) AS tickets_assigned, count(*) FILTER (WHERE is_resolved) AS tickets_resolved, count(*) FILTER (WHERE NOT is_resolved) AS tickets_open, round(median(resolution_hours), 2) AS median_resolution_hours, round(quantile_cont(resolution_hours, 0.9), 2) AS p90_resolution_hours, round(100.0 * count(*) FILTER (WHERE sla_met) / nullif(count(*) FILTER (WHERE sla_met IS NOT NULL), 0), 2) AS sla_compliance_pct, round(sum(cost_usd), 2) AS total_cost_usd, count(*) FILTER (WHERE cost_usd IS NOT NULL) AS tickets_with_cost, round(sum(cost_usd) / nullif(count(*) FILTER (WHERE cost_usd IS NOT NULL), 0), 2) AS avg_cost_per_costed_ticket, round(100.0 * count(*) FILTER (WHERE priority = 'Critical') / nullif(count(*), 0), 2) AS critical_share_pct FROM gold.fct_ticket_resolution GROUP BY 1"
+    }
+  ]
+}

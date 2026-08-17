@@ -1,0 +1,95 @@
+{
+  "columns": [
+    {
+      "column": "ticket_id",
+      "domain": "identity",
+      "sensitivity": "internal",
+      "pii": false,
+      "rationale": "System-generated ticket key; identifies a work item, not a person."
+    },
+    {
+      "column": "created_at",
+      "domain": "temporal",
+      "sensitivity": "internal",
+      "pii": false,
+      "rationale": "Event timestamp with no personal content."
+    },
+    {
+      "column": "resolved_at",
+      "domain": "temporal",
+      "sensitivity": "internal",
+      "pii": false,
+      "rationale": "Event timestamp with no personal content."
+    },
+    {
+      "column": "category",
+      "domain": "operational",
+      "sensitivity": "internal",
+      "pii": true,
+      "rationale": "Normally a service-line label, but 45 rows contain description text spilled into this column, so it inherits the free-text PII risk until the silver transform separates category from category_raw."
+    },
+    {
+      "column": "priority",
+      "domain": "operational",
+      "sensitivity": "internal",
+      "pii": false,
+      "rationale": "Triage level drawn from a small controlled vocabulary."
+    },
+    {
+      "column": "status",
+      "domain": "operational",
+      "sensitivity": "internal",
+      "pii": false,
+      "rationale": "Lifecycle state drawn from a small controlled vocabulary."
+    },
+    {
+      "column": "building",
+      "domain": "location",
+      "sensitivity": "internal",
+      "pii": false,
+      "rationale": "Site name at building granularity; does not locate an individual."
+    },
+    {
+      "column": "description",
+      "domain": "freetext",
+      "sensitivity": "confidential",
+      "pii": true,
+      "rationale": "Free text written by staff can name colleagues, desks or rooms that resolve to a person; must be masked before leaving the analytics boundary."
+    },
+    {
+      "column": "submitted_by",
+      "domain": "identity",
+      "sensitivity": "confidential",
+      "pii": true,
+      "rationale": "Personal name of an employee; directly identifying and subject to access control."
+    },
+    {
+      "column": "assigned_to",
+      "domain": "identity",
+      "sensitivity": "internal",
+      "pii": true,
+      "rationale": "Mostly vendor company names, which are not personal data, but 'Joe (in-house)' names an individual, so the column is treated as PII-bearing."
+    },
+    {
+      "column": "resolution_notes",
+      "domain": "freetext",
+      "sensitivity": "confidential",
+      "pii": true,
+      "rationale": "Free text that frequently names the person or crew who performed the work."
+    },
+    {
+      "column": "cost",
+      "domain": "financial",
+      "sensitivity": "confidential",
+      "pii": false,
+      "rationale": "Vendor spend; commercially sensitive and restricted to finance, but not personal data."
+    },
+    {
+      "column": "sla_hours",
+      "domain": "operational",
+      "sensitivity": "internal",
+      "pii": false,
+      "rationale": "Contractual response target with no personal content."
+    }
+  ]
+}

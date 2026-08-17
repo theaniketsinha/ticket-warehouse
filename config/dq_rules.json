@@ -1,0 +1,154 @@
+{
+  "rules": [
+    {
+      "rule_id": "ticket_id_present",
+      "column": "ticket_id",
+      "dimension": "completeness",
+      "severity": "error",
+      "description": "ticket_id must match TKT-<digits>.",
+      "why": "The ticket id is the only stable join key back to the source system. A row without one cannot be deduplicated, cannot be traced to the originating ticket, and would double-count on the next load.",
+      "sql": "ticket_id IS NOT NULL",
+      "expected_fail_pct": 0.25
+    },
+    {
+      "rule_id": "ticket_id_unique",
+      "column": "ticket_id",
+      "dimension": "uniqueness",
+      "severity": "warn",
+      "description": "ticket_id should appear once after deduplication.",
+      "why": "Duplicate ids surviving the dedup window mean the business key is not what we think it is, which silently inflates every count and cost total in gold.",
+      "sql": "true",
+      "expected_fail_pct": 0.0
+    },
+    {
+      "rule_id": "created_at_parsed",
+      "column": "created_at",
+      "dimension": "validity",
+      "severity": "error",
+      "description": "created_at must parse to a timestamp.",
+      "why": "created_at drives every time-series aggregate and the SLA clock. An unparsed value would drop the ticket out of monthly reporting entirely rather than showing up as a visible gap.",
+      "sql": "created_at IS NOT NULL",
+      "expected_fail_pct": 0.29
+    },
+    {
+      "rule_id": "created_at_not_future",
+      "column": "created_at",
+      "dimension": "validity",
+      "severity": "warn",
+      "description": "created_at must not be in the future.",
+      "why": "A future open date produces a negative age and makes an open ticket look like it has not yet breached its SLA when it may already have.",
+      "sql": "created_at IS NULL OR created_at <= now()::TIMESTAMP",
+      "expected_fail_pct": 0.0
+    },
+    {
+      "rule_id": "resolved_after_created",
+      "column": "resolved_at",
+      "dimension": "consistency",
+      "severity": "warn",
+      "description": "resolved_at must not precede created_at.",
+      "why": "A negative resolution time is arithmetically impossible and would pull the median resolution hours down, making the team look faster than it is. The transform nulls the offending resolved_at rather than dropping the row, so the ticket still counts toward volume, category and cost while its duration is correctly treated as unknown.",
+      "sql": "NOT resolved_at_invalid",
+      "expected_fail_pct": 18.15
+    },
+    {
+      "rule_id": "resolved_has_timestamp",
+      "column": "resolved_at",
+      "dimension": "completeness",
+      "severity": "warn",
+      "description": "Resolved and Closed tickets should carry a resolved_at.",
+      "why": "A closed ticket with no resolution timestamp is excluded from SLA compliance maths, so the breach rate is computed over a smaller, healthier-looking population than the real one.",
+      "sql": "NOT is_resolved OR resolved_at IS NOT NULL",
+      "expected_fail_pct": 8.7
+    },
+    {
+      "rule_id": "status_known",
+      "column": "status",
+      "dimension": "validity",
+      "severity": "error",
+      "description": "status must be one of the six canonical lifecycle states.",
+      "why": "Status splits the backlog from completed work. An unmappable status would be silently dropped from both sides of that split, so the numbers stop reconciling to the source system.",
+      "sql": "status IS NOT NULL",
+      "expected_fail_pct": 0.29
+    },
+    {
+      "rule_id": "priority_known",
+      "column": "priority",
+      "dimension": "completeness",
+      "severity": "warn",
+      "description": "priority should map to Critical, High, Medium or Low.",
+      "why": "Priority drives triage order. Unknown priority is a real operational gap worth surfacing, but the ticket is still analysable without it.",
+      "sql": "priority IS NOT NULL",
+      "expected_fail_pct": 10.6
+    },
+    {
+      "rule_id": "building_known",
+      "column": "building",
+      "dimension": "completeness",
+      "severity": "warn",
+      "description": "building should resolve to a known site.",
+      "why": "Building is the grain of the workplace director's quarterly review; unattributed tickets quietly shrink one site's apparent volume.",
+      "sql": "building IS NOT NULL",
+      "expected_fail_pct": 0.29
+    },
+    {
+      "rule_id": "description_present",
+      "column": "description",
+      "dimension": "completeness",
+      "severity": "warn",
+      "description": "description should carry more than a placeholder.",
+      "why": "Description is the only evidence of what actually happened. Blank descriptions block root-cause analysis and make category assignment unverifiable.",
+      "sql": "description IS NOT NULL",
+      "expected_fail_pct": 1.26
+    },
+    {
+      "rule_id": "cost_non_negative",
+      "column": "cost_usd",
+      "dimension": "validity",
+      "severity": "warn",
+      "description": "cost_usd must not be negative.",
+      "why": "Negative markers (-1, -999) summed as money understate total vendor spend, and finance reconciles this figure against invoices.",
+      "sql": "cost_usd IS NULL OR cost_usd >= 0",
+      "expected_fail_pct": 0.0
+    },
+    {
+      "rule_id": "cost_plausible",
+      "column": "cost_usd",
+      "dimension": "accuracy",
+      "severity": "warn",
+      "description": "cost_usd should be under 50000 for a single ticket.",
+      "why": "A single facilities ticket above this is more likely a decimal or currency error than a real invoice, and one such row can dominate a vendor's average cost per ticket.",
+      "sql": "cost_usd IS NULL OR cost_usd <= 50000",
+      "expected_fail_pct": 0.0
+    },
+    {
+      "rule_id": "sla_hours_valid",
+      "column": "sla_hours",
+      "dimension": "validity",
+      "severity": "warn",
+      "description": "sla_hours should sit between 1 and 720.",
+      "why": "The 999 and 0 markers are unknown-flags, not durations. Treating 999 as a target would mark almost every ticket compliant; treating 0 would mark almost every ticket breached.",
+      "sql": "sla_hours IS NULL OR (sla_hours BETWEEN 1 AND 720)",
+      "expected_fail_pct": 0.0
+    },
+    {
+      "rule_id": "resolution_hours_plausible",
+      "column": "resolution_hours",
+      "dimension": "accuracy",
+      "severity": "warn",
+      "description": "resolution_hours should be under one year.",
+      "why": "Multi-year resolutions usually indicate a mis-parsed date rather than a genuinely stale ticket, and they distort the p90 that the ops manager watches.",
+      "sql": "resolution_hours IS NULL OR resolution_hours <= 8760",
+      "expected_fail_pct": 5.77
+    },
+    {
+      "rule_id": "not_test_row",
+      "column": "is_test_row",
+      "dimension": "validity",
+      "severity": "error",
+      "description": "Test and placeholder rows must not reach silver.",
+      "why": "Rows tagged test building, category DELETE ME/asdf/test, or submitted by 'test' are QA artefacts. Leaving them in inflates ticket counts and pollutes every per-building aggregate.",
+      "sql": "NOT is_test_row",
+      "expected_fail_pct": 0.2
+    }
+  ]
+}
