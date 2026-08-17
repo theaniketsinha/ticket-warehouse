@@ -8,3 +8,4 @@ warehouse/
 .pytest_cache/
 Problem_Statement/
 /raw_tickets*.csv
+*.docx
