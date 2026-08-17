@@ -21,13 +21,13 @@
       "is_system_account": false
     },
     {
-      "raw": "robert martinez",
-      "canonical": "Robert Martinez",
+      "raw": "Jordan Rivera",
+      "canonical": "Jordan Rivera",
       "is_system_account": false
     },
     {
-      "raw": "Jordan Rivera",
-      "canonical": "Jordan Rivera",
+      "raw": "robert martinez",
+      "canonical": "Robert Martinez",
       "is_system_account": false
     },
     {
@@ -86,13 +86,13 @@
       "is_system_account": false
     },
     {
-      "raw": "john smith",
-      "canonical": "John Smith",
+      "raw": "Lisa Chen",
+      "canonical": "Lisa Chen",
       "is_system_account": false
     },
     {
-      "raw": "Lisa Chen",
-      "canonical": "Lisa Chen",
+      "raw": "john smith",
+      "canonical": "John Smith",
       "is_system_account": false
     },
     {
@@ -101,18 +101,13 @@
       "is_system_account": false
     },
     {
-      "raw": "C. Taylor",
-      "canonical": "Chris Taylor",
-      "is_system_account": false
-    },
-    {
       "raw": "L. Chen",
       "canonical": "Lisa Chen",
       "is_system_account": false
     },
     {
-      "raw": "Alex Garcia",
-      "canonical": "Alex Garcia",
+      "raw": "C. Taylor",
+      "canonical": "Chris Taylor",
       "is_system_account": false
     },
     {
@@ -123,6 +118,11 @@
     {
       "raw": "T. Wilson",
       "canonical": "Tom Wilson",
+      "is_system_account": false
+    },
+    {
+      "raw": "Alex Garcia",
+      "canonical": "Alex Garcia",
       "is_system_account": false
     },
     {

@@ -50,6 +50,28 @@ make agents      # re-runs all four agents, overwrites config/
 
 ---
 
+## Brief → implementation map
+
+| Brief requirement | Where |
+|---|---|
+| **Bronze** — schema-on-read, no data loss, lineage (source file, `ingested_at`, row hash) | `pipeline/bronze.py`; six lineage columns per row; `test_bronze_loses_nothing`, `test_bronze_carries_lineage` |
+| **Silver** — cleansed, deduped, typed, validated; rules documented with reasons | `pipeline/silver.py` + `config/dq_rules.json` (every rule carries a `why`); [Silver section](#silver-cleaning-rules-and-why) |
+| **Gold** — 2–3 justified business models | 3 models in `config/gold_models.json`; [Gold section](#gold-three-models) |
+| Storage + clear layer separation | DuckDB with real `bronze`/`silver`/`gold`/`meta` schemas; choice justified in [Why DuckDB](#why-duckdb-not-postgres) |
+| Idempotent and re-runnable | Row-hash anti-join + deterministic rebuild + `CREATE OR REPLACE`; `test_bronze_is_idempotent`, `test_silver_is_deterministic` |
+| Clear logging per stage | Per-stage structured logs + `meta.layer_metrics` + `make report` |
+| Handles messiness without manual intervention | `make run` goes raw CSV → gold with no hand-edits; the raw file is ingested byte-for-byte as-is |
+| **(a) Schema Inference & Evolution** | `agents/schema_agent.py`; `make ddl` renders the DDL + transformation SQL from the artifact; drift bonus via `make drift` |
+| **(b) Data Quality** | `agents/dq_agent.py` → `config/dq_rules.json`; executable SQL + business-consequence `why` per rule |
+| **(c) Semantic Classification** | `agents/classifier_agent.py`; lands in silver as `category`, `category_confidence`, `submitted_by`; scale design below |
+| **(d) Gold Layer Design** | `agents/gold_agent.py`; trust-vs-override discussion below |
+| README: diagram / agent assessments / 100× / how-to-run | [Architecture](#architecture) / [Part 2](#part-2--the-agents) / [100×](#what-changes-at-100-scale-1m-rows-daily-incremental) / [Quick start](#quick-start) |
+| Good-to-have: lineage, auto-tagging, eval harness, HITL gates, observability | All implemented — see [Extras](#extras) |
+| Good-to-have: incremental + backfill strategy | Designed, not implemented at this size — see the 100× section |
+| Good-to-have: cross-source reconciliation | Not implemented — there is a single source; would slot in as a bronze-level check when a second one appears |
+
+---
+
 ## Architecture
 
 ```
@@ -211,7 +233,9 @@ disk cache in `.agent_cache/` so re-runs are free.
 **What it does.** Profiles bronze, proposes the typed silver schema with per-column
 rationale, confidence, the sentinel strings to strip and the date formats to try.
 Emits `config/silver_schema.json`, which the silver transform reads for its format and
-sentinel lists. `make drift` re-profiles bronze against the committed contract and
+sentinel lists; `make ddl` renders the typed `CREATE TABLE` DDL and the full generated
+transformation SQL from that artifact for review. `make drift` re-profiles bronze
+against the committed contract and
 classifies each difference by risk — additive changes are auto-applicable, narrowing
 and drops require review. Bronze itself already handles additive drift at runtime by
 `ALTER TABLE ADD COLUMN`.
@@ -317,6 +341,24 @@ business domain and its three consumers, and proposes gold models with a
 `business_question`, a `justification`, and executable SQL. Output passes the safety
 gate and `EXPLAIN` before being committed.
 
+**Sample input/output:**
+
+```
+in :  silver.tickets column list (name + type)
+      + "Consumers: facilities ops manager (daily backlog and SLA breaches),
+         finance analyst (vendor spend), workplace director (quarterly building
+         performance)"
+
+out:  {"name": "agg_vendor_scorecard",
+       "grain": "one row per assignee (in-house crew or external vendor)",
+       "business_question": "Which vendors and crews are worth what we pay them,
+                             on speed and on cost per ticket?",
+       "sql": "CREATE OR REPLACE TABLE gold.agg_vendor_scorecard AS SELECT
+               coalesce(assigned_to, 'Unassigned') AS assignee, ...
+               round(sum(cost_usd) / nullif(count(*) FILTER (WHERE cost_usd IS
+               NOT NULL), 0), 2) AS avg_cost_per_costed_ticket, ..."}
+```
+
 **Honest take: a good first-draft generator, and I overrode it.** It proposed six
 models; I kept three and cut a per-building aggregate and two that were slices of
 `agg_sla_performance` rather than distinct questions. Its instinct for *structure* was
@@ -404,7 +446,9 @@ the last run.
 
 **Eval harness.** `make eval` scores the committed classifier artifact against 43
 labelled cases spanning direct, synonym, description-leak, junk and ambiguous inputs,
-reporting accuracy, format compliance and coverage with a pass threshold. It caught a
+reporting accuracy, format compliance and coverage with a pass threshold; the other
+two rubric axes — latency and token cost — are recorded per agent in
+`meta.agent_runs`, so a prompt change is judged on all four before promotion. It caught a
 real bug while I was building it — `\bbug\b` didn't match "bugs", silently sending pest
 tickets to `Other`. Currently 100%.
 

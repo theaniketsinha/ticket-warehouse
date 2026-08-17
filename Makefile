@@ -1,4 +1,4 @@
-.PHONY: install seed run agents test eval drift report baseline clean docker
+.PHONY: install seed run agents test eval drift report ddl baseline clean docker
 
 install:
 	python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
@@ -21,6 +21,9 @@ eval:
 
 drift:
 	.venv/bin/python -m pipeline.main drift
+
+ddl:
+	.venv/bin/python -m pipeline.main ddl
 
 report:
 	.venv/bin/python -m pipeline.main report

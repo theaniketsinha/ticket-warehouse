@@ -89,6 +89,21 @@ def _record(con, llm, agent: str, artifact: str) -> None:
     )
 
 
+def print_ddl() -> None:
+    schema = json.loads(Path("config/silver_schema.json").read_text())
+    cols = ",\n".join(
+        f'    {c["silver_column"]:<24} {c["type"]}{"" if c["nullable"] else " NOT NULL"}'
+        for c in schema["columns"]
+    )
+    print(f"-- DDL generated from config/silver_schema.json")
+    print(f"-- primary key: {schema['primary_key']}")
+    print(f"CREATE TABLE {schema['table']} (\n{cols}\n);\n")
+    print("-- transformation SQL generated from the same artifact (bronze -> silver):")
+    from pipeline.silver import _transform_sql
+
+    print(_transform_sql("<run_id>"))
+
+
 def report(con) -> None:
     print("\n" + "=" * 74)
     rows = con.execute("""
@@ -115,7 +130,7 @@ def report(con) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="pipeline", description="Medallion pipeline for support tickets")
-    parser.add_argument("command", choices=["run", "agents", "report", "drift"])
+    parser.add_argument("command", choices=["run", "agents", "report", "drift", "ddl"])
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--layers", default="all", choices=["all", "bronze", "silver", "gold"])
     parser.add_argument("--agent", default="all", choices=["all", "schema", "dq", "classify", "gold"])
@@ -132,6 +147,8 @@ def main() -> None:
         con = db.connect(read_only=False)
         report(con)
         con.close()
+    elif args.command == "ddl":
+        print_ddl()
     elif args.command == "drift":
         from agents.llm import LLM
         from agents.schema_agent import detect_drift
