@@ -14,7 +14,7 @@ FORBIDDEN = re.compile(r"\b(drop|delete|truncate|update|insert|attach|copy)\b", 
 
 def build(con, run_id: str) -> Dict[str, Any]:
     if not ARTIFACT.exists():
-        raise FileNotFoundError(f"{ARTIFACT} missing — run `make agents` to generate it")
+        raise FileNotFoundError(f"{ARTIFACT} missing - run `make agents` to generate it")
 
     models = json.loads(ARTIFACT.read_text())["models"]
     built = []

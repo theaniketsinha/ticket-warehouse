@@ -82,7 +82,7 @@ PERSON_SYSTEM = """\
 You resolve person identities in a facilities ticketing system.
 
 Given every distinct raw value of a `submitted_by` column, map each to one canonical
-"Firstname Lastname". Variants differ by casing, initials, and nicknames — "M. Johnson",
+"Firstname Lastname". Variants differ by casing, initials, and nicknames: "M. Johnson",
 "Mike Johnson" and "michael johnson" are the same person, canonicalised to the fullest
 unambiguous form. Values like "admin", "system" and "test" are not people: map them to
 themselves and set is_system_account true.

@@ -264,16 +264,16 @@
       "row_count": 176
     },
     {
-      "raw": "Badge/Access",
-      "canonical": "Security",
+      "raw": "Maintenance",
+      "canonical": "General Maintenance",
       "confidence": "high",
       "is_description": false,
       "is_junk": false,
       "row_count": 172
     },
     {
-      "raw": "Maintenance",
-      "canonical": "General Maintenance",
+      "raw": "Badge/Access",
+      "canonical": "Security",
       "confidence": "high",
       "is_description": false,
       "is_junk": false,
@@ -288,8 +288,8 @@
       "row_count": 171
     },
     {
-      "raw": "janitorial",
-      "canonical": "Housekeeping",
+      "raw": "water issue",
+      "canonical": "Plumbing",
       "confidence": "high",
       "is_description": false,
       "is_junk": false,
@@ -304,8 +304,8 @@
       "row_count": 171
     },
     {
-      "raw": "water issue",
-      "canonical": "Plumbing",
+      "raw": "janitorial",
+      "canonical": "Housekeeping",
       "confidence": "high",
       "is_description": false,
       "is_junk": false,
@@ -432,6 +432,14 @@
       "row_count": 155
     },
     {
+      "raw": "Network",
+      "canonical": "IT/Network",
+      "confidence": "high",
+      "is_description": false,
+      "is_junk": false,
+      "row_count": 153
+    },
+    {
       "raw": "IT/Network",
       "canonical": "IT/Network",
       "confidence": "high",
@@ -441,14 +449,6 @@
     },
     {
       "raw": "Connectivity",
-      "canonical": "IT/Network",
-      "confidence": "high",
-      "is_description": false,
-      "is_junk": false,
-      "row_count": 153
-    },
-    {
-      "raw": "Network",
       "canonical": "IT/Network",
       "confidence": "high",
       "is_description": false,
@@ -520,16 +520,16 @@
       "row_count": 143
     },
     {
-      "raw": "WiFi",
-      "canonical": "IT/Network",
+      "raw": "Elec",
+      "canonical": "Electrical",
       "confidence": "high",
       "is_description": false,
       "is_junk": false,
       "row_count": 143
     },
     {
-      "raw": "Elec",
-      "canonical": "Electrical",
+      "raw": "WiFi",
+      "canonical": "IT/Network",
       "confidence": "high",
       "is_description": false,
       "is_junk": false,
@@ -568,7 +568,7 @@
       "row_count": 130
     },
     {
-      "raw": "air conditioning",
+      "raw": "hvac",
       "canonical": "HVAC",
       "confidence": "high",
       "is_description": false,
@@ -576,7 +576,7 @@
       "row_count": 122
     },
     {
-      "raw": "hvac",
+      "raw": "air conditioning",
       "canonical": "HVAC",
       "confidence": "high",
       "is_description": false,
@@ -600,7 +600,7 @@
       "row_count": 114
     },
     {
-      "raw": "HVAC System",
+      "raw": "A/C",
       "canonical": "HVAC",
       "confidence": "high",
       "is_description": false,
@@ -608,7 +608,7 @@
       "row_count": 109
     },
     {
-      "raw": "A/C",
+      "raw": "HVAC System",
       "canonical": "HVAC",
       "confidence": "high",
       "is_description": false,
@@ -648,6 +648,14 @@
       "row_count": 5
     },
     {
+      "raw": "asdf",
+      "canonical": "Other",
+      "confidence": "high",
+      "is_description": false,
+      "is_junk": true,
+      "row_count": 4
+    },
+    {
       "raw": "NULL",
       "canonical": "Other",
       "confidence": "low",
@@ -664,14 +672,6 @@
       "row_count": 4
     },
     {
-      "raw": "asdf",
-      "canonical": "Other",
-      "confidence": "high",
-      "is_description": false,
-      "is_junk": true,
-      "row_count": 4
-    },
-    {
       "raw": "???",
       "canonical": "Other",
       "confidence": "low",
@@ -680,10 +680,10 @@
       "row_count": 3
     },
     {
-      "raw": "Restrooms on 7 floor haven't been serviced today.",
-      "canonical": "Housekeeping",
-      "confidence": "medium",
-      "is_description": true,
+      "raw": "cold",
+      "canonical": "HVAC",
+      "confidence": "high",
+      "is_description": false,
       "is_junk": false,
       "row_count": 2
     },
@@ -696,40 +696,24 @@
       "row_count": 2
     },
     {
-      "raw": "cold",
-      "canonical": "HVAC",
-      "confidence": "high",
-      "is_description": false,
+      "raw": "Restrooms on 7 floor haven't been serviced today.",
+      "canonical": "Housekeeping",
+      "confidence": "medium",
+      "is_description": true,
       "is_junk": false,
       "row_count": 2
     },
     {
-      "raw": "WiFi down on 4 floor, Building 7. Multiple users affected.",
-      "canonical": "IT/Network",
+      "raw": "trash overflowing in kitchen area Cafeteria Block",
+      "canonical": "Housekeeping",
       "confidence": "medium",
       "is_description": true,
       "is_junk": false,
       "row_count": 1
     },
     {
-      "raw": "Elevator buttons for floor 1 not responding. HQ Floor 1.",
+      "raw": "Elevator making grinding noise. Annex East main elevator.",
       "canonical": "Elevator",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "Furniture request \u2014 need 3 additional chairs for room 778.",
-      "canonical": "General Maintenance",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "window cracked HQ Floor 2 6 floor",
-      "canonical": "General Maintenance",
       "confidence": "medium",
       "is_description": true,
       "is_junk": false,
@@ -776,55 +760,7 @@
       "row_count": 1
     },
     {
-      "raw": "pipe burst",
-      "canonical": "Plumbing",
-      "confidence": "high",
-      "is_description": false,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "The AC unit on 6 floor is not working. Room temp is around 5",
-      "canonical": "HVAC",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "Security camera A-040 offline since yesterday. Covers parkin",
-      "canonical": "Security",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "Network jack at desk 301 not active. New hire needs connecti",
-      "canonical": "IT/Network",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "Toilet in 7 floor men's restroom is overflowing. Urgent.",
-      "canonical": "Plumbing",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "VPN issues from Remote Site Alpha conference room. Can't con",
-      "canonical": "IT/Network",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "Faucet in Remote Site Alpha kitchen won't turn off completel",
+      "raw": "Hot water not working in Building 7. Multiple sinks affected",
       "canonical": "Plumbing",
       "confidence": "medium",
       "is_description": true,
@@ -840,23 +776,7 @@
       "row_count": 1
     },
     {
-      "raw": "Hot water not working in Building 7. Multiple sinks affected",
-      "canonical": "Plumbing",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "Bird droppings on Parking Garage entrance canopy. Looks unpr",
-      "canonical": "Pest Control",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "Unit H-008 cycling on and off every few minutes. Coils might",
+      "raw": "The AC unit on 6 floor is not working. Room temp is around 5",
       "canonical": "HVAC",
       "confidence": "medium",
       "is_description": true,
@@ -864,7 +784,47 @@
       "row_count": 1
     },
     {
-      "raw": "Wheelchair-accessible elevator in Annex East has expired ins",
+      "raw": "Faucet in Remote Site Alpha kitchen won't turn off completel",
+      "canonical": "Plumbing",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "window cracked HQ Floor 2 6 floor",
+      "canonical": "General Maintenance",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "Toilet in 7 floor men's restroom is overflowing. Urgent.",
+      "canonical": "Plumbing",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "Network jack at desk 301 not active. New hire needs connecti",
+      "canonical": "IT/Network",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "need more outlets in conf room 861",
+      "canonical": "Electrical",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "elevator out of order again Parking Garage",
       "canonical": "Elevator",
       "confidence": "medium",
       "is_description": true,
@@ -872,8 +832,16 @@
       "row_count": 1
     },
     {
-      "raw": "Water leak detected in ceiling tiles, Building 7 room 805. A",
-      "canonical": "Plumbing",
+      "raw": "trash overflowing in kitchen area HQ Floor 1",
+      "canonical": "Housekeeping",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "Security camera A-040 offline since yesterday. Covers parkin",
+      "canonical": "Security",
       "confidence": "medium",
       "is_description": true,
       "is_junk": false,
@@ -888,8 +856,56 @@
       "row_count": 1
     },
     {
-      "raw": "trash overflowing in kitchen area Cafeteria Block",
-      "canonical": "Housekeeping",
+      "raw": "Hot water not working in Annex East. Multiple sinks affected",
+      "canonical": "Plumbing",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "WiFi down on 4 floor, Building 7. Multiple users affected.",
+      "canonical": "IT/Network",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "Water leak detected in ceiling tiles, Building 7 room 805. A",
+      "canonical": "Plumbing",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "Unit H-008 cycling on and off every few minutes. Coils might",
+      "canonical": "HVAC",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "pipe burst",
+      "canonical": "Plumbing",
+      "confidence": "high",
+      "is_description": false,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "Bird droppings on Parking Garage entrance canopy. Looks unpr",
+      "canonical": "Pest Control",
+      "confidence": "medium",
+      "is_description": true,
+      "is_junk": false,
+      "row_count": 1
+    },
+    {
+      "raw": "Wheelchair-accessible elevator in Annex East has expired ins",
+      "canonical": "Elevator",
       "confidence": "medium",
       "is_description": true,
       "is_junk": false,
@@ -920,32 +936,16 @@
       "row_count": 1
     },
     {
-      "raw": "trash overflowing in kitchen area HQ Floor 1",
-      "canonical": "Housekeeping",
+      "raw": "Furniture request \u2014 need 3 additional chairs for room 778.",
+      "canonical": "General Maintenance",
       "confidence": "medium",
       "is_description": true,
       "is_junk": false,
       "row_count": 1
     },
     {
-      "raw": "elevator out of order again Parking Garage",
-      "canonical": "Elevator",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "need more outlets in conf room 861",
-      "canonical": "Electrical",
-      "confidence": "medium",
-      "is_description": true,
-      "is_junk": false,
-      "row_count": 1
-    },
-    {
-      "raw": "Hot water not working in Annex East. Multiple sinks affected",
-      "canonical": "Plumbing",
+      "raw": "Unit C-050 cycling on and off every few minutes. Coils might",
+      "canonical": "HVAC",
       "confidence": "medium",
       "is_description": true,
       "is_junk": false,
@@ -968,7 +968,7 @@
       "row_count": 1
     },
     {
-      "raw": "Elevator making grinding noise. Annex East main elevator.",
+      "raw": "Elevator buttons for floor 1 not responding. HQ Floor 1.",
       "canonical": "Elevator",
       "confidence": "medium",
       "is_description": true,
@@ -1040,8 +1040,8 @@
       "row_count": 1
     },
     {
-      "raw": "Unit C-050 cycling on and off every few minutes. Coils might",
-      "canonical": "HVAC",
+      "raw": "VPN issues from Remote Site Alpha conference room. Can't con",
+      "canonical": "IT/Network",
       "confidence": "medium",
       "is_description": true,
       "is_junk": false,

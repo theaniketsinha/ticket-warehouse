@@ -36,7 +36,7 @@ def run_agents(which: str) -> None:
     llm = LLM(prompt_version=PROMPT_VERSION)
     try:
         if con.execute("SELECT count(*) FROM bronze.tickets_raw").fetchone()[0] == 0:
-            log.error("bronze is empty — run `python -m pipeline.main run --layers bronze` first")
+            log.error("bronze is empty - run `python -m pipeline.main run --layers bronze` first")
             sys.exit(1)
 
         if which in ("all", "schema"):
@@ -55,7 +55,7 @@ def run_agents(which: str) -> None:
                 "SELECT count(*) FROM information_schema.tables "
                 "WHERE table_schema='silver' AND table_name='tickets'"
             ).fetchone()[0] == 0:
-                log.error("silver.tickets missing — run the silver layer before the gold agent")
+                log.error("silver.tickets missing - run the silver layer before the gold agent")
                 sys.exit(1)
             models = gold_agent.propose_models(con, llm)
             kept = gold_agent.validate_models(con, models)
