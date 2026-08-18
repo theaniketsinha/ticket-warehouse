@@ -20,7 +20,7 @@ def profile_column(con, table: str, column: str, top_k: int = 20) -> Dict[str, A
 
     top = con.execute(f'''
         SELECT "{column}" AS v, count(*) AS n FROM {table}
-        WHERE "{column}" IS NOT NULL GROUP BY 1 ORDER BY n DESC LIMIT {top_k}
+        WHERE "{column}" IS NOT NULL GROUP BY 1 ORDER BY n DESC, v LIMIT {top_k}
     ''').fetchall()
 
     patterns = con.execute(f'''
@@ -28,7 +28,7 @@ def profile_column(con, table: str, column: str, top_k: int = 20) -> Dict[str, A
             SELECT substr(regexp_replace(regexp_replace(
                 "{column}", '[0-9]', '9', 'g'), '[A-Za-z]', 'A', 'g'), 1, 40) AS p
             FROM {table} WHERE "{column}" IS NOT NULL
-        ) GROUP BY 1 ORDER BY n DESC LIMIT 8
+        ) GROUP BY 1 ORDER BY n DESC, p LIMIT 8
     ''').fetchall()
 
     return {
@@ -68,7 +68,7 @@ def distinct_values(con, table: str, column: str, min_count: int = 1) -> List[Di
     rows = con.execute(f'''
         SELECT trim("{column}") AS v, count(*) AS n FROM {table}
         WHERE "{column}" IS NOT NULL AND trim("{column}") <> ''
-        GROUP BY 1 HAVING count(*) >= {min_count} ORDER BY n DESC
+        GROUP BY 1 HAVING count(*) >= {min_count} ORDER BY n DESC, v
     ''').fetchall()
     return [{"value": v, "count": n} for v, n in rows]
 

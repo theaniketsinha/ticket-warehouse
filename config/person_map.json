@@ -21,18 +21,23 @@
       "is_system_account": false
     },
     {
-      "raw": "robert martinez",
-      "canonical": "Robert Martinez",
-      "is_system_account": false
-    },
-    {
       "raw": "Jordan Rivera",
       "canonical": "Jordan Rivera",
       "is_system_account": false
     },
     {
+      "raw": "robert martinez",
+      "canonical": "Robert Martinez",
+      "is_system_account": false
+    },
+    {
       "raw": "S. Williams",
       "canonical": "Sarah Williams",
+      "is_system_account": false
+    },
+    {
+      "raw": "J. Smith",
+      "canonical": "John Smith",
       "is_system_account": false
     },
     {
@@ -43,11 +48,6 @@
     {
       "raw": "Sarah Williams",
       "canonical": "Sarah Williams",
-      "is_system_account": false
-    },
-    {
-      "raw": "J. Smith",
-      "canonical": "John Smith",
       "is_system_account": false
     },
     {
@@ -86,13 +86,13 @@
       "is_system_account": false
     },
     {
-      "raw": "john smith",
-      "canonical": "John Smith",
+      "raw": "Lisa Chen",
+      "canonical": "Lisa Chen",
       "is_system_account": false
     },
     {
-      "raw": "Lisa Chen",
-      "canonical": "Lisa Chen",
+      "raw": "john smith",
+      "canonical": "John Smith",
       "is_system_account": false
     },
     {
@@ -101,17 +101,22 @@
       "is_system_account": false
     },
     {
-      "raw": "L. Chen",
-      "canonical": "Lisa Chen",
-      "is_system_account": false
-    },
-    {
       "raw": "C. Taylor",
       "canonical": "Chris Taylor",
       "is_system_account": false
     },
     {
+      "raw": "L. Chen",
+      "canonical": "Lisa Chen",
+      "is_system_account": false
+    },
+    {
       "raw": "A. Garcia",
+      "canonical": "Alex Garcia",
+      "is_system_account": false
+    },
+    {
+      "raw": "Alex Garcia",
       "canonical": "Alex Garcia",
       "is_system_account": false
     },
@@ -121,18 +126,13 @@
       "is_system_account": false
     },
     {
-      "raw": "Alex Garcia",
-      "canonical": "Alex Garcia",
+      "raw": "Karen Lee",
+      "canonical": "Karen Lee",
       "is_system_account": false
     },
     {
       "raw": "Mike Johnson",
       "canonical": "Michael Johnson",
-      "is_system_account": false
-    },
-    {
-      "raw": "Karen Lee",
-      "canonical": "Karen Lee",
       "is_system_account": false
     },
     {
@@ -146,13 +146,13 @@
       "is_system_account": false
     },
     {
-      "raw": "Nancy White",
-      "canonical": "Nancy White",
+      "raw": "Bob Martinez",
+      "canonical": "Robert Martinez",
       "is_system_account": false
     },
     {
-      "raw": "Bob Martinez",
-      "canonical": "Robert Martinez",
+      "raw": "Nancy White",
+      "canonical": "Nancy White",
       "is_system_account": false
     },
     {
